@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="36" viewBox="0 0 80 36">
+  <!-- तोरण: आंब्याची पाने व पळसाची फुले -->
+  <path d="M0 3.5Q20 13 40 3.5T80 3.5" fill="none" stroke="#e0a526" stroke-width="2"/>
+  <path d="M20 8.2c-6.6 5.4-7 15.8 0 25.6 7-9.8 6.6-20.2 0-25.6z" fill="#2a6447"/>
+  <path d="M20 10.5v21" stroke="#173d2b" stroke-width="1.1" stroke-linecap="round"/>
+  <g transform="translate(60 8.2)">
+    <path d="M-1.6 2.6C-6.4 4.6-8.4 10-6.8 17.4-4.8 12.6-2.6 9-0.2 6z" fill="#ff8a3d"/>
+    <path d="M1.8 2.4C6.4 3.6 8.8 8.4 8.2 15.6 6.2 11 3.8 8 0.8 5.6z" fill="#e8590c"/>
+    <path d="M-1 3C-2.4 10.4-1 17.6 3.4 24 3.2 16.8 2.4 10 1.6 3z" fill="#f06a1a"/>
+    <ellipse cx="0" cy="1.4" rx="3.6" ry="2.7" fill="#4a2615"/>
+  </g>
+  <circle cx="0" cy="3.5" r="2.6" fill="#f3cf74"/>
+  <circle cx="40" cy="3.5" r="2.6" fill="#f3cf74"/>
+  <circle cx="80" cy="3.5" r="2.6" fill="#f3cf74"/>
+</svg>
