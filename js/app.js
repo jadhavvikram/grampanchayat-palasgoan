@@ -242,16 +242,40 @@
   }
 
   /* ---------- गाळणी: पदाधिकारी (स्तर) व छायाचित्र गॅलरी (प्रकार) ---------- */
-  const setupFilter = (buttons, items, wantedOf, kindOf) => buttons.forEach(button => button.addEventListener('click', () => {
+  const setupFilter = (buttons, items, wantedOf, kindOf, onChange) => buttons.forEach(button => button.addEventListener('click', () => {
     const wanted = wantedOf(button);
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     items.forEach(item => { item.hidden = !(wanted === 'all' || kindOf(item) === wanted); });
+    if (onChange) onChange(wanted);
   }));
   setupFilter($$('[data-tier-filter]'), $$('.tier[data-tier]'), b => b.dataset.tierFilter, tier => tier.dataset.tier);
-  setupFilter($$('[data-gallery-filter]'), $$('.shot[data-cat]'), b => b.dataset.galleryFilter, shot => shot.dataset.cat);
+
+  const galleryBar = $('.gallery-filter');
+  const galleryList = $('.shots');
+  const shots = $$('.shot[data-cat]');
+  // फोनवरील २ स्तंभांच्या जाळीत शेवटचे छायाचित्र एकटे राहिल्यास ते पूर्ण रुंदीचे होते (.shot--wide) — रिकामी जागा राहत नाही
+  const markLoneShot = () => {
+    const visible = shots.filter(shot => !shot.hidden);
+    const lone = visible.length % 2 ? visible[visible.length - 1] : null;
+    shots.forEach(shot => shot.classList.toggle('shot--wide', shot === lone));
+  };
+  markLoneShot();
+  setupFilter($$('[data-gallery-filter]', galleryBar || document), shots, b => b.dataset.galleryFilter, shot => shot.dataset.cat, () => {
+    markLoneShot();
+    // निवड बदलल्याचे स्पष्ट दिसावे — दिसणारी छायाचित्रे पुन्हा हलकेच उमटतात
+    let n = 0;
+    shots.forEach(shot => { if (!shot.hidden) shot.style.setProperty('--i', String(n++)); });
+    if (galleryList) {
+      galleryList.classList.remove('is-filtering');
+      void galleryList.offsetWidth;   // reflow — ॲनिमेशन पुन्हा सुरू होण्यासाठी
+      galleryList.classList.add('is-filtering');
+    }
+  });
+  // गाळणी बटणे स्क्रिप्ट जोडल्यानंतरच दाखवा (स्क्रिप्ट न चालल्यास निष्क्रिय बटणे दिसू नयेत)
+  if (galleryBar && shots.length) galleryBar.hidden = false;
 
   /* ---------- छायाचित्र लाइटबॉक्स ----------
-     मागे/पुढे फक्त त्याच गटात ([data-lightbox-group]: देवस्थाने / दालन)
+     मागे/पुढे फक्त त्याच गटात ([data-lightbox-group]: देवस्थाने / छायाचित्र गॅलरी)
      आणि गाळणीत सध्या दिसणाऱ्या छायाचित्रांमध्येच फिरते. */
   const lightbox = $('#lightbox');
   const lbImg = $('#lightboxImg');

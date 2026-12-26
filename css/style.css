@@ -711,13 +711,14 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .shots::after { content: ""; flex-grow: 1000000; }   /* शेवटची ओळ अवास्तव ताणली जाऊ नये */
 .shot { min-width: 0; flex-grow: calc(var(--r, 1.5) * 100); flex-basis: calc(var(--r, 1.5) * var(--row)); }
 .shot .zoomable { height: 100%; border-radius: 18px; box-shadow: var(--shadow-sm); }
-.shot .zoomable img { height: 100%; }
+.shot .zoomable img { height: 100%; object-position: var(--pos, 50% 50%); }   /* --pos: फोनवरील ४:३ चौकटीत छायाचित्राचा कोणता भाग दिसावा */
 .shot__cap {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
   padding: 2.4rem .95rem .75rem; text-align: left; pointer-events: none;
   background: linear-gradient(180deg, rgba(11, 32, 24, 0), rgba(11, 32, 24, .88));
   color: #fff; font-size: .92rem; font-weight: 600; line-height: 1.4; text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
 }
+.shots.is-filtering .shot:not([hidden]) { animation: fadeUp .45s ease both; animation-delay: calc(var(--i, 0) * 45ms); }
 
 /* ---------- संपर्क ---------- */
 .contact__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4rem); align-items: stretch; }
@@ -934,7 +935,9 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
   .shots::after { content: none; }
   .shot .zoomable { height: auto; aspect-ratio: 4 / 3; border-radius: 14px; }
-  .shot__cap { padding: 1.6rem .65rem .5rem; font-size: .8rem; }
+  .shot__cap { padding: clamp(1rem, 5.5vw, 1.6rem) .6rem .5rem; font-size: clamp(.72rem, 3.4vw, .8rem); line-height: 1.35; }   /* लहान फोनवर मथळा छायाचित्राचा अर्ध्याहून जास्त भाग झाकू नये */
+  .shot--wide { grid-column: 1 / -1; }            /* ओळीत एकटे राहिलेले शेवटचे छायाचित्र — पूर्ण रुंदी (app.js) */
+  .shot--wide .zoomable { aspect-ratio: 16 / 9; }
   .office-photo { border-radius: 20px; }
   .office-photo figcaption { left: .7rem; bottom: .7rem; font-size: .8rem; }
   .emergency__grid { grid-template-columns: repeat(2, 1fr); }
@@ -974,12 +977,14 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .tile__value { font-size: 1.8rem; }
   .people { gap: .7rem; }
   .footer__id img { width: 92px; height: 92px; }
+  .tier-filter button, .gallery-filter button { padding: .45rem .8rem; gap: .4rem; }   /* ३६०px वर गाळणी २ ओळींत */
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   html.js .reveal { opacity: 1; transform: none; }
+  .shots.is-filtering .shot:not([hidden]) { animation: none; }   /* टप्प्याटप्प्याने उशिरा दिसणे (delay) सुद्धा नको */
   .hero__swash path { stroke-dashoffset: 0; }
 }
 

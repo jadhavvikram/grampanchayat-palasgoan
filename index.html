@@ -19,7 +19,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <!-- ?v= — CSS/JS बदलल्यावर हा क्रमांक बदला, म्हणजे ब्राउझर जुनी (cache) फाइल वापरणार नाही -->
+  <link rel="stylesheet" href="css/style.css?v=2026-12-26.4">
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">
   {
@@ -399,14 +400,14 @@
           </article>
           <article class="temple-card reveal" id="sevalal" style="--d:2">
             <button class="zoomable" type="button" data-lightbox="assets/images/sevalal-maharaj-mandir.jpg" data-caption="जय जगदंबा देवी मंदिर व श्री संत सेवालाल महाराज मंदिर, पळसगांव" aria-label="संत सेवालाल महाराज मंदिराचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/sevalal-maharaj-mandir.jpg" width="576" height="576" alt="पळसगांव येथील जय जगदंबा देवी व श्री संत सेवालाल महाराज मंदिर — रंगीत व पांढरे शिखर, केशरी ध्वज व कमानींचा सभामंडप" loading="lazy">
+              <img src="assets/images/sevalal-maharaj-mandir.jpg" width="576" height="576" alt="पळसगांव येथील जय जगदंबा देवी व श्री संत सेवालाल महाराज मंदिर — रंगीत व पांढरे शिखर, लाल व पांढरे ध्वज आणि कमानींचा सभामंडप" loading="lazy">
               <span class="zoom-hint"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg> मोठे पाहा</span>
             </button>
             <div class="temple-card__body">
               <span class="tag">दरवर्षी यात्रा</span>
               <h3>संत सेवालाल महाराज मंदिर</h3>
               <p>गोर-बंजारा समाजाचे आराध्य दैवत व थोर समाजसुधारक संत सेवालाल महाराज यांचे गावातील मंदिर. येथे दरवर्षी यात्रा भरते.</p>
-              <p>एकाच वास्तूत जय जगदंबा देवी मंदिर व श्री संत सेवालाल मंदिर आहे.</p>
+              <p>एकाच वास्तूत जय जगदंबा देवी मंदिर व श्री संत सेवालाल मंदिर आहेत.</p>
             </div>
           </article>
         </div>
@@ -783,7 +784,7 @@
           <article class="board reveal" style="--d:1">
             <h3><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg> विकासकामे</h3>
             <ul class="board__list">
-              <li><span class="chip chip--leaf">जनसुविधा</span><div><h4>वैकुंठधाम</h4><p>जनसुविधा अंतर्गत विशेष अनुदान, सन २०२२-२३ — निवारा शेड, बाके व पेव्हर ब्लॉक मार्ग.</p></div></li>
+              <li><span class="chip chip--leaf">जनसुविधा</span><div><h4>वैकुंठधाम</h4><p>जनसुविधा अंतर्गत विशेष अनुदान, सन २०२२-२३ — वैकुंठधाम निवारा शेड; परिसरात बाके व पेव्हर ब्लॉक मार्ग.</p></div></li>
               <li><span class="chip">इमारत</span><div><h4>ग्रामपंचायत कार्यालयाची नवीन इमारत</h4><p>प्रशासकीय कामकाज व नागरी सेवांसाठी ग्रामपंचायतीची नवीन वास्तू.</p></div></li>
               <li><span class="chip chip--flame">तांडा</span><div><h4>मंदिर परिसरातील सभामंडप</h4><p>बंजारा/लमाण तांडा समृद्धी योजनेअंतर्गत, जय जगदंबा देवी व श्री संत सेवालाल मंदिराशेजारी.</p></div></li>
               <li><span class="chip chip--leaf">स्वच्छता</span><div><h4>घनकचरा व्यवस्थापन</h4><p>नाडेप कंपोस्ट टाकी व कचरा संकलनासाठी ट्रायसायकल (स्वच्छ भारत अभियान).</p></div></li>
@@ -817,125 +818,73 @@
           <p>ग्रामसभा, राष्ट्रीय सण, स्वच्छता अभियान आणि गावात झालेली विकासकामे — छायाचित्रांतून पळसगांव.</p>
         </header>
 
-        <div class="gallery-filter reveal" role="group" aria-label="प्रकारानुसार छायाचित्रे पाहा">
-          <button type="button" data-gallery-filter="all" aria-pressed="true">सर्व <span>१८</span></button>
-          <button type="button" data-gallery-filter="sabha" aria-pressed="false">ग्रामसभा व कार्यक्रम <span>५</span></button>
-          <button type="button" data-gallery-filter="swachhata" aria-pressed="false">स्वच्छता अभियान <span>७</span></button>
-          <button type="button" data-gallery-filter="vikas" aria-pressed="false">विकासकामे <span>६</span></button>
+        <div class="gallery-filter reveal" role="group" aria-label="प्रकारानुसार छायाचित्रे पाहा" hidden>
+          <button type="button" data-gallery-filter="all" aria-pressed="true">सर्व <span>१०</span></button>
+          <button type="button" data-gallery-filter="sabha" aria-pressed="false">ग्रामसभा व कार्यक्रम <span>३</span></button>
+          <button type="button" data-gallery-filter="swachhata" aria-pressed="false">स्वच्छता अभियान <span>४</span></button>
+          <button type="button" data-gallery-filter="vikas" aria-pressed="false">विकासकामे <span>३</span></button>
         </div>
 
-        <ul class="shots reveal" data-lightbox-group>
-          <!-- ग्रामसभा व कार्यक्रम -->
-          <li class="shot" data-cat="sabha" style="--r:1.462">
-            <button class="zoomable" type="button" data-lightbox="assets/images/gramsabha-1.jpg" data-caption="ग्रामसभा — सभागृहात उपस्थित ग्रामस्थ, ग्रामपंचायत पळसगांव" aria-label="ग्रामसभेचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/gramsabha-1.jpg" width="1250" height="855" alt="ग्रामसभेसाठी सभागृहात जमिनीवर बसलेले ग्रामस्थ; माइकवरून मार्गदर्शन करताना एक व्यक्ती" loading="lazy">
-              <span class="shot__cap">ग्रामसभा — ग्रामस्थांचा सहभाग</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="sabha" style="--r:1.778">
-            <button class="zoomable" type="button" data-lightbox="assets/images/gramsabha-2.jpg" data-caption="ग्रामसभेसाठी सभागृहात जमलेले ग्रामस्थ" aria-label="ग्रामसभेचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/gramsabha-2.jpg" width="1280" height="720" alt="ग्रामसभेसाठी सभागृहात जमलेले ग्रामस्थ" loading="lazy">
-              <span class="shot__cap">ग्रामसभा</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="sabha" style="--r:1.778">
-            <button class="zoomable" type="button" data-lightbox="assets/images/gramsabha-3.jpg" data-caption="ग्रामसभेचे कामकाज — विविध विषयांवर चर्चा" aria-label="ग्रामसभेच्या कामकाजाचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/gramsabha-3.jpg" width="1280" height="720" alt="ग्रामसभेत नोंदवह्यांसह समोर बसलेल्या महिला व उपस्थित ग्रामस्थ" loading="lazy">
-              <span class="shot__cap">ग्रामसभेचे कामकाज</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="sabha" style="--r:1.333">
-            <button class="zoomable" type="button" data-lightbox="assets/images/sabhagruh.jpg" data-caption="ग्रामसभा जेथे भरते ते गावातील सभागृह" aria-label="सभागृहाचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/sabhagruh.jpg" width="1280" height="960" alt="छत्रपती शिवाजी महाराज व छत्रपती संभाजी महाराज यांच्या प्रतिमा असलेले, स्टीलच्या कठड्यांचे सभागृह" loading="lazy">
-              <span class="shot__cap">गावातील सभागृह</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="sabha" style="--r:1.778">
-            <button class="zoomable" type="button" data-lightbox="assets/images/dhwajarohan.jpg" data-caption="ग्रामपंचायत कार्यालयासमोर ध्वजारोहण — विद्यार्थी, महिला व ग्रामस्थांची उपस्थिती" aria-label="ध्वजारोहण सोहळ्याचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/dhwajarohan.jpg" width="1280" height="720" alt="ग्रामपंचायत कार्यालयासमोर तिरंगा ध्वज, पताका व उपस्थित विद्यार्थी, महिला आणि ग्रामस्थ" loading="lazy">
+        <ul class="shots" data-lightbox-group>
+          <!-- "सर्व" दृश्यात प्रकार मुद्दाम मिसळलेले आहेत: पहिल्या ओळीत तिन्ही प्रकार दिसतात आणि सारखी छायाचित्रे शेजारी येत नाहीत -->
+          <li class="shot reveal" data-cat="sabha" style="--r:1.778">
+            <button class="zoomable" type="button" data-lightbox="assets/images/dhwajarohan.jpg" data-caption="ग्रामपंचायत कार्यालयासमोर ध्वजारोहण — विद्यार्थी, महिला व ग्रामस्थांची उपस्थिती" aria-label="ध्वजारोहण सोहळा — छायाचित्र मोठे पाहा">
+              <img src="assets/images/dhwajarohan.jpg" width="1280" height="720" alt="ग्रामपंचायत कार्यालयासमोर पताकांच्या सजावटीत ध्वजारोहणासाठी जमलेले विद्यार्थी, महिला आणि ग्रामस्थ" loading="lazy">
               <span class="shot__cap">ध्वजारोहण सोहळा</span>
             </button>
           </li>
-
-          <!-- स्वच्छता अभियान -->
-          <li class="shot" data-cat="swachhata" style="--r:2.261">
-            <button class="zoomable" type="button" data-lightbox="assets/images/swachhata-abhiyan.jpg" data-caption="स्वच्छता अभियान — ग्रामपंचायत पळसगांव: दर गुरुवारी सामूहिक श्रमदान" aria-label="स्वच्छता अभियानाचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/swachhata-abhiyan.jpg" width="1280" height="566" alt="स्वच्छता अभियानाचा फलक: ग्रामपंचायत कार्यालयाजवळ झाडलोट करणारे ग्रामस्थ व कर्मचारी — दर गुरुवारी सामूहिक श्रमदान" loading="lazy">
-              <span class="shot__cap">स्वच्छता अभियान — दर गुरुवारी श्रमदान</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="swachhata" style="--r:2.226">
-            <button class="zoomable" type="button" data-lightbox="assets/images/swachhata-mandir-1.jpg" data-caption="स्वच्छता अभियान — जय जगदंबा देवी व श्री संत सेवालाल महाराज मंदिर परिसरात श्रमदान" aria-label="मंदिर परिसरातील श्रमदानाचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/swachhata-mandir-1.jpg" width="1280" height="575" alt="जय जगदंबा देवी मंदिर व श्री संत सेवालाल मंदिराच्या फलकांसमोर झाडलोट करणाऱ्या महिला" loading="lazy">
-              <span class="shot__cap">मंदिर परिसराची स्वच्छता</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="swachhata" style="--r:2.226">
-            <button class="zoomable" type="button" data-lightbox="assets/images/swachhata-mandir-2.jpg" data-caption="मंदिर परिसरात श्रमदान; डावीकडे बंजारा/लमाण तांडा समृद्धी योजनेअंतर्गत बांधलेला सभामंडप" aria-label="मंदिर परिसर व सभामंडपाचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/swachhata-mandir-2.jpg" width="1280" height="575" alt="रंगीत व पांढऱ्या शिखरांच्या मंदिरासमोर झाडलोट करणारे ग्रामस्थ; डावीकडे पिवळ्या रंगाचा सभामंडप" loading="lazy">
-              <span class="shot__cap">मंदिर परिसर व सभामंडप</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="swachhata" style="--r:2.226">
-            <button class="zoomable" type="button" data-lightbox="assets/images/shramdan-pahani.jpg" data-caption="स्वच्छता अभियान — पाइपलाइनजवळील चेंबरच्या झाकणाची पाहणी" aria-label="श्रमदान व पाहणीचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/shramdan-pahani.jpg" width="1280" height="575" alt="पाण्याच्या निळ्या पाइपजवळ चेंबरवरील सिमेंटचे झाकण उचलून पाहणी करणारे तीन जण" loading="lazy">
-              <span class="shot__cap">श्रमदान — चेंबरची पाहणी</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="swachhata" style="--r:1.336">
-            <button class="zoomable" type="button" data-lightbox="assets/images/kachra-sankalan-cycle.jpg" data-caption="स्वच्छ भारत अभियान — “स्वच्छतेतून समृद्धीकडे”: ग्रामपंचायतीची कचरा संकलन ट्रायसायकल" aria-label="कचरा संकलन ट्रायसायकलचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/kachra-sankalan-cycle.jpg" width="1280" height="958" alt="‘स्वच्छ भारत अभियान, ग्रामपंचायत पळसगाव ता. उमरगा’ असे लिहिलेली हिरवी कचरा संकलन ट्रायसायकल" loading="lazy">
+          <li class="shot reveal" data-cat="swachhata" style="--r:1.336">
+            <button class="zoomable" type="button" data-lightbox="assets/images/kachra-sankalan-cycle.jpg" data-caption="स्वच्छ भारत अभियान — ग्रामपंचायत पळसगावची कचरा संकलन ट्रायसायकल" aria-label="कचरा संकलन ट्रायसायकल — छायाचित्र मोठे पाहा">
+              <img src="assets/images/kachra-sankalan-cycle.jpg" width="1280" height="958" alt="‘स्वच्छ भारत अभियान’ व ‘ग्रामपंचायत पळसगाव ता.उमरगा.’ असे लिहिलेली, चष्म्याचे बोधचिन्ह असलेली हिरवी कचरा संकलन ट्रायसायकल" loading="lazy">
               <span class="shot__cap">कचरा संकलन ट्रायसायकल</span>
             </button>
           </li>
-          <li class="shot" data-cat="swachhata" style="--r:2.169">
-            <button class="zoomable" type="button" data-lightbox="assets/images/nadep-compost-1.jpg" data-caption="नाडेप कंपोस्ट खत टाकी — ओल्या कचऱ्यापासून सेंद्रिय खत" aria-label="नाडेप कंपोस्ट टाकीचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/nadep-compost-1.jpg" width="1280" height="590" alt="पिवळ्या ताडपत्रीच्या छताखाली छिद्रांच्या विटांच्या भिंती असलेली नाडेप कंपोस्ट टाकी" loading="lazy">
-              <span class="shot__cap">नाडेप कंपोस्ट टाकी</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="swachhata" style="--r:2.169">
-            <button class="zoomable" type="button" data-lightbox="assets/images/nadep-compost-2.jpg" data-caption="नाडेप कंपोस्ट खत टाकी — दुसऱ्या बाजूने" aria-label="नाडेप कंपोस्ट टाकीचे दुसरे छायाचित्र मोठे पाहा">
-              <img src="assets/images/nadep-compost-2.jpg" width="1280" height="590" alt="पिवळ्या ताडपत्रीच्या छताखालील नाडेप कंपोस्ट टाकी — दुसऱ्या बाजूने" loading="lazy">
-              <span class="shot__cap">नाडेप टाकी — दुसरे दृश्य</span>
-            </button>
-          </li>
-
-          <!-- विकासकामे -->
-          <li class="shot" data-cat="vikas" style="--r:2.415">
-            <button class="zoomable" type="button" data-lightbox="assets/images/gp-karyalay.jpg" data-caption="ग्रामपंचायत कार्यालय, मौजे पळसगांव, ता. उमरगा, जि. धाराशिव — नवीन इमारत" aria-label="ग्रामपंचायत कार्यालयाचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/gp-karyalay.jpg" width="1280" height="530" alt="‘ग्रामपंचायत कार्यालय, मौजे पळसगांव ता. उमरगा जि. धाराशिव’ असे लिहिलेली, तोरणे व पताकांनी सजलेली नवीन इमारत" loading="lazy">
-              <span class="shot__cap">ग्रामपंचायत कार्यालय — नवीन इमारत</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="vikas" style="--r:2.218">
-            <button class="zoomable" type="button" data-lightbox="assets/images/vaikunth-dham-1.jpg" data-caption="वैकुंठधाम, पळसगांव — जनसुविधा अंतर्गत विशेष अनुदान, सन २०२२-२३" aria-label="वैकुंठधामाचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/vaikunth-dham-1.jpg" width="1280" height="577" alt="वैकुंठधामाचा पिवळा निवारा शेड, दोन्ही बाजूंना बाके व पेव्हर ब्लॉकचा मार्ग" loading="lazy">
-              <span class="shot__cap">वैकुंठधाम</span>
-            </button>
-          </li>
-          <li class="shot" data-cat="vikas" style="--r:2.218">
-            <button class="zoomable" type="button" data-lightbox="assets/images/vaikunth-dham-2.jpg" data-caption="वैकुंठधाम — निवारा शेड व बसण्यासाठी बाके" aria-label="वैकुंठधामाचे दुसरे छायाचित्र मोठे पाहा">
-              <img src="assets/images/vaikunth-dham-2.jpg" width="1280" height="577" alt="वैकुंठधामाचा पिवळा निवारा शेड व केशरी रंगाची बाके — बाजूचे दृश्य" loading="lazy">
+          <li class="shot reveal" data-cat="vikas" style="--r:2.218">
+            <button class="zoomable" type="button" data-lightbox="assets/images/vaikunth-dham-2.jpg" data-caption="वैकुंठधाम, पळसगांव — निवारा शेड व बसण्यासाठी बाके" aria-label="वैकुंठधाम — निवारा शेड व बाके — छायाचित्र मोठे पाहा">
+              <img src="assets/images/vaikunth-dham-2.jpg" width="1280" height="577" alt="संध्याप्रकाशातील वैकुंठधामाचा पिवळा निवारा शेड व केशरी रंगाची बाके" loading="lazy">
               <span class="shot__cap">वैकुंठधाम — निवारा शेड व बाके</span>
             </button>
           </li>
-          <li class="shot" data-cat="vikas" style="--r:1.333">
-            <button class="zoomable" type="button" data-lightbox="assets/images/vaikunth-dham-3.jpg" data-caption="वैकुंठधाम परिसर — बसण्यासाठी बाके" aria-label="वैकुंठधाम परिसराचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/vaikunth-dham-3.jpg" width="1280" height="960" alt="सूर्यप्रकाशातील वैकुंठधाम परिसर व बाके" loading="lazy">
-              <span class="shot__cap">वैकुंठधाम परिसर</span>
+          <li class="shot reveal" data-cat="sabha" style="--r:1.778">
+            <button class="zoomable" type="button" data-lightbox="assets/images/gramsabha-3.jpg" data-caption="ग्रामसभा — नोंदवह्यांसह समोर बसलेल्या महिला व उपस्थित ग्रामस्थ" aria-label="ग्रामसभा — महिलांचा सहभाग — छायाचित्र मोठे पाहा">
+              <img src="assets/images/gramsabha-3.jpg" width="1280" height="720" alt="ग्रामसभेत छत्रपती शिवाजी महाराजांच्या प्रतिमेसमोर नोंदवह्यांसह बसलेल्या महिला व भोवती बसलेले ग्रामस्थ" loading="lazy">
+              <span class="shot__cap">ग्रामसभा — महिलांचा सहभाग</span>
             </button>
           </li>
-          <li class="shot" data-cat="vikas" style="--r:2.218">
-            <button class="zoomable" type="button" data-lightbox="assets/images/vaikunth-dham-4.jpg" data-caption="वैकुंठधाम — पेव्हर ब्लॉक मार्ग व हिरवागार परिसर" aria-label="वैकुंठधामाचे दुरून घेतलेले छायाचित्र मोठे पाहा">
-              <img src="assets/images/vaikunth-dham-4.jpg" width="1280" height="577" alt="दुरून दिसणारे वैकुंठधाम, पेव्हर ब्लॉक मार्ग व भोवतालची झाडी" loading="lazy">
-              <span class="shot__cap">वैकुंठधाम — दुरून दृश्य</span>
+          <li class="shot reveal" data-cat="swachhata" style="--r:3.299">
+            <button class="zoomable" type="button" data-lightbox="assets/images/swachhata-shramdan.jpg" data-caption="स्वच्छता अभियान — ग्रामपंचायत कार्यालयाजवळील रस्त्यावर ग्रामस्थांचे श्रमदान (दर गुरुवारी सामूहिक श्रमदान)" aria-label="दर गुरुवारी सामूहिक श्रमदान — छायाचित्र मोठे पाहा">
+              <img src="assets/images/swachhata-shramdan.jpg" width="1280" height="388" alt="ग्रामपंचायत कार्यालयाजवळील रस्त्यावर झाडूने झाडलोट करणारे महिला व पुरुष ग्रामस्थ" loading="lazy">
+              <span class="shot__cap">दर गुरुवारी सामूहिक श्रमदान</span>
             </button>
           </li>
-          <li class="shot" data-cat="vikas" style="--r:0.461">
-            <button class="zoomable" type="button" data-lightbox="assets/images/cc-rasta.jpg" data-caption="गावातील सिमेंट काँक्रीट रस्ता" aria-label="सिमेंट काँक्रीट रस्त्याचे छायाचित्र मोठे पाहा">
-              <img src="assets/images/cc-rasta.jpg" width="590" height="1280" alt="गावातील सिमेंट काँक्रीट रस्ता" loading="lazy">
-              <span class="shot__cap">सिमेंट काँक्रीट रस्ता</span>
+          <li class="shot reveal" data-cat="vikas" style="--r:2.415">
+            <button class="zoomable" type="button" data-lightbox="assets/images/gp-karyalay.jpg" data-caption="ग्रामपंचायत कार्यालय, मौजे पळसगांव, ता. उमरगा, जि. धाराशिव — नवीन इमारत" aria-label="ग्रामपंचायत कार्यालय — छायाचित्र मोठे पाहा">
+              <img src="assets/images/gp-karyalay.jpg" width="1280" height="530" alt="दर्शनी भागावर ‘ग्रामपंचायत कार्यालय’ व ‘मौजे-पळसगांव ता.उमरगा जि.धाराशिव’ असे लिहिलेली, झेंडूच्या माळा व पताकांनी सजलेली इमारत" loading="lazy">
+              <span class="shot__cap">ग्रामपंचायत कार्यालय</span>
+            </button>
+          </li>
+          <li class="shot reveal" data-cat="swachhata" style="--r:2.226">
+            <button class="zoomable" type="button" data-lightbox="assets/images/swachhata-mandir-2.jpg" data-caption="स्वच्छता अभियान — जय जगदंबा देवी व श्री संत सेवालाल महाराज मंदिर परिसरात श्रमदान; डावीकडे बंजारा/लमाण तांडा समृद्धी योजनेअंतर्गत बांधलेला सभामंडप" aria-label="मंदिर परिसराची स्वच्छता — छायाचित्र मोठे पाहा">
+              <img src="assets/images/swachhata-mandir-2.jpg" width="1280" height="575" alt="रंगीत व पांढऱ्या शिखरांच्या मंदिरासमोर झाडलोट करणारे ग्रामस्थ; डावीकडे पिवळ्या रंगाचा सभामंडप" loading="lazy">
+              <span class="shot__cap">मंदिर परिसराची स्वच्छता</span>
+            </button>
+          </li>
+          <li class="shot reveal" data-cat="sabha" style="--r:1.462;--pos:0% 50%">
+            <button class="zoomable" type="button" data-lightbox="assets/images/gramsabha-1.jpg" data-caption="ग्रामसभा — माइकवरून बोलणारी व्यक्ती व सभागृहात उपस्थित ग्रामस्थ" aria-label="ग्रामसभा — ग्रामस्थांशी संवाद — छायाचित्र मोठे पाहा">
+              <img src="assets/images/gramsabha-1.jpg" width="1250" height="855" alt="सभागृहात जमिनीवर बसलेले ग्रामस्थ; डावीकडे माइकवरून बोलणारी व्यक्ती" loading="lazy">
+              <span class="shot__cap">ग्रामसभा — ग्रामस्थांशी संवाद</span>
+            </button>
+          </li>
+          <li class="shot reveal" data-cat="swachhata" style="--r:2.169">
+            <button class="zoomable" type="button" data-lightbox="assets/images/nadep-compost-2.jpg" data-caption="नाडेप कंपोस्ट खत टाकी — घनकचरा व्यवस्थापन" aria-label="नाडेप कंपोस्ट टाकी — छायाचित्र मोठे पाहा">
+              <img src="assets/images/nadep-compost-2.jpg" width="1280" height="590" alt="पिवळ्या ताडपत्रीच्या छताखाली, हवेसाठी छिद्रे असलेल्या भिंतींची नाडेप कंपोस्ट टाकी" loading="lazy">
+              <span class="shot__cap">नाडेप कंपोस्ट टाकी</span>
+            </button>
+          </li>
+          <li class="shot reveal" data-cat="vikas" style="--r:2.218">
+            <button class="zoomable" type="button" data-lightbox="assets/images/vaikunth-dham-1.jpg" data-caption="वैकुंठधाम, पळसगांव — निवारा शेड: जनसुविधा अंतर्गत विशेष अनुदान, सन २०२२-२३" aria-label="वैकुंठधाम — पेव्हर ब्लॉक मार्ग — छायाचित्र मोठे पाहा">
+              <img src="assets/images/vaikunth-dham-1.jpg" width="1280" height="577" alt="वैकुंठधामाकडे जाणारा पेव्हर ब्लॉकचा मार्ग, दोन्ही बाजूंना बाके व पिवळा निवारा शेड" loading="lazy">
+              <span class="shot__cap">वैकुंठधाम — पेव्हर ब्लॉक मार्ग</span>
             </button>
           </li>
         </ul>
@@ -1088,6 +1037,6 @@
     <button class="lb-btn lb-next" type="button" aria-label="पुढील छायाचित्र"><svg class="ic" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
   </dialog>
 
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=2026-12-26.4" defer></script>
 </body>
 </html>
