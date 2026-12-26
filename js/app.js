@@ -241,44 +241,53 @@
     });
   }
 
-  /* ---------- पदाधिकारी — स्तरानुसार गाळणी ---------- */
-  const tierButtons = $$('[data-tier-filter]');
-  const tiers = $$('.tier[data-tier]');
-  tierButtons.forEach(button => button.addEventListener('click', () => {
-    const wanted = button.dataset.tierFilter;
-    tierButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    tiers.forEach(tier => { tier.hidden = !(wanted === 'all' || tier.dataset.tier === wanted); });
+  /* ---------- गाळणी: पदाधिकारी (स्तर) व छायाचित्र गॅलरी (प्रकार) ---------- */
+  const setupFilter = (buttons, items, wantedOf, kindOf) => buttons.forEach(button => button.addEventListener('click', () => {
+    const wanted = wantedOf(button);
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    items.forEach(item => { item.hidden = !(wanted === 'all' || kindOf(item) === wanted); });
   }));
+  setupFilter($$('[data-tier-filter]'), $$('.tier[data-tier]'), b => b.dataset.tierFilter, tier => tier.dataset.tier);
+  setupFilter($$('[data-gallery-filter]'), $$('.shot[data-cat]'), b => b.dataset.galleryFilter, shot => shot.dataset.cat);
 
-  /* ---------- छायाचित्र लाइटबॉक्स ---------- */
+  /* ---------- छायाचित्र लाइटबॉक्स ----------
+     मागे/पुढे फक्त त्याच गटात ([data-lightbox-group]: देवस्थाने / दालन)
+     आणि गाळणीत सध्या दिसणाऱ्या छायाचित्रांमध्येच फिरते. */
   const lightbox = $('#lightbox');
   const lbImg = $('#lightboxImg');
   const lbCap = $('#lightboxCap');
   const lbTriggers = $$('[data-lightbox]');
+  let lbSet = [];
   let lbIndex = 0;
-  const openLightbox = n => {
-    if (!lightbox || !lbTriggers.length) return;
-    lbIndex = (n + lbTriggers.length) % lbTriggers.length;
-    const trigger = lbTriggers[lbIndex];
+  const groupOf = trigger => trigger.closest('[data-lightbox-group]') || document.body;
+  const showAt = n => {
+    if (!lbSet.length) return;
+    lbIndex = (n + lbSet.length) % lbSet.length;
+    const trigger = lbSet[lbIndex];
     lbImg.src = trigger.dataset.lightbox;
     lbImg.alt = trigger.dataset.caption || '';
     lbCap.textContent = trigger.dataset.caption || '';
-    if (!lightbox.open) {
-      if (typeof lightbox.showModal === 'function') lightbox.showModal();
-      else window.open(trigger.dataset.lightbox, '_blank', 'noopener');
-    }
   };
-  lbTriggers.forEach((trigger, n) => trigger.addEventListener('click', () => openLightbox(n)));
+  const openLightbox = trigger => {
+    if (!lightbox) return;
+    if (typeof lightbox.showModal !== 'function') { window.open(trigger.dataset.lightbox, '_blank', 'noopener'); return; }
+    const group = groupOf(trigger);
+    lbSet = lbTriggers.filter(t => groupOf(t) === group && !t.closest('[hidden]'));
+    if (!lbSet.includes(trigger)) lbSet = [trigger];
+    $$('.lb-prev, .lb-next', lightbox).forEach(btn => { btn.hidden = lbSet.length < 2; });
+    showAt(lbSet.indexOf(trigger));
+    if (!lightbox.open) lightbox.showModal();
+  };
+  lbTriggers.forEach(trigger => trigger.addEventListener('click', () => openLightbox(trigger)));
   if (lightbox) {
-    const single = lbTriggers.length < 2;
-    $$('.lb-prev, .lb-next', lightbox).forEach(btn => { btn.hidden = single; });
-    $('.lb-prev', lightbox)?.addEventListener('click', () => openLightbox(lbIndex - 1));
-    $('.lb-next', lightbox)?.addEventListener('click', () => openLightbox(lbIndex + 1));
+    $('.lb-prev', lightbox)?.addEventListener('click', () => showAt(lbIndex - 1));
+    $('.lb-next', lightbox)?.addEventListener('click', () => showAt(lbIndex + 1));
     $('.lb-close', lightbox)?.addEventListener('click', () => lightbox.close());
     lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
     lightbox.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft') openLightbox(lbIndex - 1);
-      if (event.key === 'ArrowRight') openLightbox(lbIndex + 1);
+      if (lbSet.length < 2) return;
+      if (event.key === 'ArrowLeft') showAt(lbIndex - 1);
+      if (event.key === 'ArrowRight') showAt(lbIndex + 1);
     });
   }
 

@@ -535,16 +535,16 @@ svg.ic-fill { fill: currentColor; stroke: none; }
   -webkit-mask-image: radial-gradient(70% 70% at 0% 0%, #000, transparent 70%);
   mask-image: radial-gradient(70% 70% at 0% 0%, #000, transparent 70%);
 }
-.tier-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: -.5rem 0 2.75rem; }
-.tier-filter button {
+.tier-filter, .gallery-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: -.5rem 0 2.75rem; }
+.tier-filter button, .gallery-filter button {
   display: inline-flex; align-items: center; gap: .55rem; min-height: 46px; padding: .5rem 1.1rem;
   border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink-2); font-weight: 700;
   transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
-.tier-filter button:hover { border-color: var(--leaf-600); }
-.tier-filter button span { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 .4rem; border-radius: 999px; background: var(--ivory-2); font-size: .86rem; line-height: 1; }
-.tier-filter button[aria-pressed="true"] { background: var(--leaf-800); border-color: var(--leaf-800); color: #fff; }
-.tier-filter button[aria-pressed="true"] span { background: var(--gold-500); color: var(--leaf-950); }
+.tier-filter button:hover, .gallery-filter button:hover { border-color: var(--leaf-600); }
+.tier-filter button span, .gallery-filter button span { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 .4rem; border-radius: 999px; background: var(--ivory-2); font-size: .86rem; line-height: 1; }
+.tier-filter button[aria-pressed="true"], .gallery-filter button[aria-pressed="true"] { background: var(--leaf-800); border-color: var(--leaf-800); color: #fff; }
+.tier-filter button[aria-pressed="true"] span, .gallery-filter button[aria-pressed="true"] span { background: var(--gold-500); color: var(--leaf-950); }
 
 .tiers { position: relative; display: grid; gap: 2.6rem; }
 .tiers::before {
@@ -662,7 +662,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .scheme-track {
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 1.25rem) / 4); gap: 1.25rem;
   list-style: none; margin: 0; padding: .4rem .2rem 1.4rem; overflow-x: auto;
-  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--leaf-600) transparent;
+  scroll-snap-type: x mandatory; scroll-padding-inline: .2rem; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--leaf-600) transparent;
 }
 .scheme-track > li { scroll-snap-align: start; }
 .scheme {
@@ -701,6 +701,23 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .links a { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding: .62rem .8rem; border-radius: 12px; font-weight: 600; color: var(--ink-2); transition: background-color .2s ease, color .2s ease; }
 .links a:hover { background: var(--ivory); color: var(--flame-700); }
 .links .ic { width: 16px; height: 16px; color: var(--muted); }
+.board .board__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.board__foot a { display: inline-flex; align-items: center; gap: .4rem; font-size: .95rem; font-weight: 700; color: var(--flame-700); }
+.board__foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.board__foot .ic { width: 16px; height: 16px; }
+
+/* ---------- गावाची झलक — छायाचित्र गॅलरी (justified — छायाचित्र कापले जात नाही) ---------- */
+.shots { --row: 190px; display: flex; flex-wrap: wrap; gap: .8rem; list-style: none; margin: 0; padding: 0; }
+.shots::after { content: ""; flex-grow: 1000000; }   /* शेवटची ओळ अवास्तव ताणली जाऊ नये */
+.shot { min-width: 0; flex-grow: calc(var(--r, 1.5) * 100); flex-basis: calc(var(--r, 1.5) * var(--row)); }
+.shot .zoomable { height: 100%; border-radius: 18px; box-shadow: var(--shadow-sm); }
+.shot .zoomable img { height: 100%; }
+.shot__cap {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  padding: 2.4rem .95rem .75rem; text-align: left; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 32, 24, 0), rgba(11, 32, 24, .88));
+  color: #fff; font-size: .92rem; font-weight: 600; line-height: 1.4; text-shadow: 0 1px 2px rgba(0, 0, 0, .45);
+}
 
 /* ---------- संपर्क ---------- */
 .contact__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4rem); align-items: stretch; }
@@ -723,6 +740,14 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .emergency b { font-size: 1.45rem; line-height: 1.25; color: #fff; }
 .emergency span { font-size: .8rem; line-height: 1.4; color: rgba(255, 255, 255, .72); }
 .contact__map { display: flex; flex-direction: column; gap: 1rem; }
+.office-photo { position: relative; margin: 0; overflow: hidden; border-radius: 26px; background: var(--leaf-800); border: 1px solid rgba(243, 207, 116, .2); box-shadow: var(--shadow-lg); }
+.office-photo img { width: 100%; height: auto; }
+.office-photo figcaption {
+  position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .45rem;
+  padding: .4rem .9rem; border-radius: 999px; background: rgba(11, 32, 24, .8); color: #fff;
+  font-size: .88rem; font-weight: 600; line-height: 1.4; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.office-photo figcaption .ic { width: 16px; height: 16px; color: var(--gold-300); }
 .map-frame { position: relative; flex: 1; min-height: 400px; overflow: hidden; border-radius: 26px; background: var(--leaf-800); box-shadow: var(--shadow-lg); border: 1px solid rgba(243, 207, 116, .2); }
 .map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .contact__map .btn { align-self: flex-start; }
@@ -826,8 +851,9 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
    ========================================================= */
 @media (max-width: 1240px) {
   .mast-chip--hours { display: none; }
-  .mainnav__list a { padding-inline: .55rem; font-size: .97rem; }
-  .mainnav__list a::after { left: .55rem; right: .55rem; }
+  .mainnav__list a { padding-inline: .5rem; font-size: .96rem; }
+  .mainnav__list a::after { left: .5rem; right: .5rem; }
+  .mainnav__mini span { display: none; }   /* १० दुव्यांसाठी जागा — चिकट मेनूत फक्त बोधचिन्ह */
 }
 
 @media (max-width: 1100px) {
@@ -858,6 +884,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .ticket-grid { grid-template-columns: 1fr; }
   .info__grid { grid-template-columns: 1fr 1fr; }
   .info__grid > :first-child { grid-column: 1 / -1; }
+  .shots { --row: 150px; }
 }
 
 @media (max-width: 760px) {
@@ -904,6 +931,12 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .schemes__head { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .scheme-track { grid-auto-columns: 82%; }
   .info__grid { grid-template-columns: 1fr; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .shots::after { content: none; }
+  .shot .zoomable { height: auto; aspect-ratio: 4 / 3; border-radius: 14px; }
+  .shot__cap { padding: 1.6rem .65rem .5rem; font-size: .8rem; }
+  .office-photo { border-radius: 20px; }
+  .office-photo figcaption { left: .7rem; bottom: .7rem; font-size: .8rem; }
   .emergency__grid { grid-template-columns: repeat(2, 1fr); }
   .map-frame { min-height: 320px; }
   .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -956,8 +989,12 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 }
 
 @media print {
-  .topbar, .mainnav, .nav-toggle, .notice__controls, .bottomnav, .totop, .scroller-nav, .tier-filter, .map-frame, .share, .zoom-hint { display: none !important; }
+  .topbar, .mainnav, .nav-toggle, .notice__controls, .bottomnav, .totop, .scroller-nav, .tier-filter, .gallery-filter, .map-frame, .share, .zoom-hint { display: none !important; }
   .photo-badge { background: #fff !important; border-color: #000 !important; }
+  .shot .zoomable, .shot .zoomable img { height: auto !important; aspect-ratio: auto !important; }
+  .shot .zoomable { background: none !important; box-shadow: none !important; }
+  .shot__cap { position: static; padding: .3rem 0 0; background: none !important; color: #000 !important; text-shadow: none; }
+  .office-photo figcaption { background: #fff !important; color: #000 !important; }
   .section--dark, .footer, .glance, .roles, .temple-card, .temple-feature { background: #fff !important; color: #000 !important; }
   :is(.section--dark, .footer, .glance, .roles) :is(h2, h3, h4, p, li, a, small, strong, span, td, th) { color: #000 !important; }
   html.js .reveal { opacity: 1 !important; transform: none !important; }
