@@ -593,14 +593,6 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .people--wide .person__role { font-size: .95rem; }
 .person__tag { display: inline-block; margin-bottom: .45rem; padding: .2rem .7rem; border-radius: 999px; background: var(--leaf-900); color: var(--gold-300); font-size: .78rem; font-weight: 700; }
 
-.gp-note {
-  display: flex; align-items: center; gap: 1.1rem; padding: 1.3rem 1.5rem;
-  border: 2px dashed var(--line); border-radius: 22px; background: var(--ivory);
-}
-.gp-note__icon { width: 54px; height: 54px; display: grid; place-items: center; flex: none; border-radius: 16px; background: var(--flame-100); color: var(--flame-700); }
-.gp-note__icon .ic { width: 28px; height: 28px; }
-.gp-note p { margin: 0; color: var(--ink-2); }
-.gp-note strong { color: var(--leaf-900); }
 
 .roles { margin-top: 3.5rem; padding: clamp(1.6rem, 3.5vw, 2.4rem); border-radius: var(--radius-lg); background: var(--leaf-900); color: #fff; }
 .roles__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 2rem; margin-bottom: 1.5rem; }
@@ -730,6 +722,8 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .contact__list b { display: block; font-size: .92rem; color: var(--gold-300); }
 .contact__list p { margin: 0; color: rgba(255, 255, 255, .9); line-height: 1.6; }
 .contact__list .pending { color: rgba(255, 255, 255, .62); font-size: .95rem; }
+.contact__list a { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(243, 207, 116, .6); text-underline-offset: 4px; overflow-wrap: anywhere; }   /* लांब ई-मेल लहान फोनवर पुढच्या ओळीत जावा */
+.contact__list a:hover { color: var(--gold-300); }
 .emergency h3 { margin: 0 0 .7rem; font-size: 1rem; font-weight: 700; color: rgba(255, 255, 255, .8); }
 .emergency__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
 .emergency a {
@@ -925,7 +919,6 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .person { padding: .65rem .65rem .95rem; border-radius: 20px; }
   .person__name { font-size: .97rem; }
   .person__role { font-size: .82rem; }
-  .gp-note { flex-direction: column; align-items: flex-start; }
   .roles__grid { grid-template-columns: 1fr; }
   .acc summary { padding: .9rem 1rem; gap: .8rem; font-size: 1.02rem; }
   .acc__body { padding: 0 1.1rem 1.15rem 1.1rem; }
@@ -977,7 +970,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .tile__value { font-size: 1.8rem; }
   .people { gap: .7rem; }
   .footer__id img { width: 92px; height: 92px; }
-  .tier-filter button, .gallery-filter button { padding: .45rem .8rem; gap: .4rem; }   /* ३६०px वर गाळणी २ ओळींत */
+  .tier-filter button, .gallery-filter button { padding: .45rem .8rem; gap: .4rem; }   /* ३६०px वर छायाचित्र गॅलरीची गाळणी २ ओळींत */
 }
 
 @media (prefers-reduced-motion: reduce) {
