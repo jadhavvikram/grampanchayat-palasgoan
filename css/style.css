@@ -464,19 +464,6 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .temple-card h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.3; color: #fff; }
 .temple-card p { margin: 0; font-size: .98rem; line-height: 1.68; color: rgba(255, 255, 255, .8); }
 
-/* प्रातिनिधिक (इतर ठिकाणचे) छायाचित्र — स्पष्ट खूण व श्रेय */
-.photo-badge {
-  position: absolute; top: .9rem; left: .9rem; z-index: 1; padding: .3rem .8rem; border-radius: 999px;
-  background: rgba(11, 32, 24, .8); border: 1px solid rgba(243, 207, 116, .4); color: var(--gold-300);
-  font-size: .8rem; font-weight: 700; line-height: 1.4; pointer-events: none;
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-}
-.temple-card .photo-credit {
-  margin-top: auto; padding-top: .7rem; border-top: 1px dashed rgba(255, 255, 255, .16);
-  font-size: .8rem; line-height: 1.6; color: rgba(255, 255, 255, .7);
-}
-.temple-card .photo-credit a { color: var(--gold-300); text-underline-offset: 3px; }
-
 /* ---------- यात्रा व उत्सव ---------- */
 .yatra { background: radial-gradient(50% 50% at 100% 0%, rgba(240, 106, 26, .1), transparent 70%), var(--ivory); }
 .ticket-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
@@ -988,7 +975,6 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 
 @media print {
   .topbar, .mainnav, .nav-toggle, .notice__controls, .bottomnav, .totop, .scroller-nav, .tier-filter, .gallery-filter, .map-frame, .share, .zoom-hint { display: none !important; }
-  .photo-badge { background: #fff !important; border-color: #000 !important; }
   .shot .zoomable, .shot .zoomable img { height: auto !important; aspect-ratio: auto !important; }
   .shot .zoomable { background: none !important; box-shadow: none !important; }
   .shot__cap { position: static; padding: .3rem 0 0; background: none !important; color: #000 !important; text-shadow: none; }
